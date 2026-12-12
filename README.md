@@ -19,7 +19,7 @@ obtain the source of the modified files, as the MPL 2.0 asks (section 3.2).
 | `marian-dev.patch` | `3rd_party/marian-dev` | builds for Android 7+, ARMv7, iOS and tvOS; lower memory use (weights moved instead of copied, workspace reserved in 16 MB steps) |
 | `sentencepiece.patch` | `3rd_party/marian-dev/src/3rd_party/sentencepiece` | builds with recent clang |
 | `simd_utils.patch` | `3rd_party/marian-dev/src/3rd_party/simd_utils` | two AArch64 guards in sse2neon |
-| `ssplit.patch` | `3rd_party/ssplit-cpp` | passes the target to the bundled PCRE2 build |
+| `ssplit.patch` | `3rd_party/ssplit-cpp` | passes the target to the bundled PCRE2 build; no PCRE2 JIT on iOS and tvOS |
 | `cpuinfo.patch` | `3rd_party/marian-dev/src/3rd_party/ruy/third_party/cpuinfo` | recognises iOS and tvOS |
 
 ## Apply

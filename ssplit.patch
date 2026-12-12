@@ -1,8 +1,8 @@
 diff --git a/cmake/FindPCRE2.cmake b/cmake/FindPCRE2.cmake
-index 8ea55cb..2f8bade 100644
+index 8ea55cb..1304f4e 100644
 --- a/cmake/FindPCRE2.cmake
 +++ b/cmake/FindPCRE2.cmake
-@@ -62,6 +62,17 @@ if(SSPLIT_USE_INTERNAL_PCRE2)
+@@ -62,6 +62,19 @@ if(SSPLIT_USE_INTERNAL_PCRE2)
        -DANDROID_ABI=${ANDROID_ABI}
      )
    endif(ANDROID)
@@ -15,6 +15,8 @@ index 8ea55cb..2f8bade 100644
 +      -DCMAKE_OSX_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET}
 +      -DCMAKE_MACOSX_BUNDLE=OFF
 +      -DPCRE2_BUILD_PCRE2GREP=OFF -DPCRE2_BUILD_TESTS=OFF
++      # Tivelio : pas de JIT sur iOS ni tvOS (pages exécutables interdites, et __clear_cache absent à l'édition de liens).
++      -DPCRE2_SUPPORT_JIT=OFF
 +    )
 +  endif()
  
