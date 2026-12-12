@@ -1,0 +1,22 @@
+diff --git a/cmake/FindPCRE2.cmake b/cmake/FindPCRE2.cmake
+index 8ea55cb..2f8bade 100644
+--- a/cmake/FindPCRE2.cmake
++++ b/cmake/FindPCRE2.cmake
+@@ -62,6 +62,17 @@ if(SSPLIT_USE_INTERNAL_PCRE2)
+       -DANDROID_ABI=${ANDROID_ABI}
+     )
+   endif(ANDROID)
++  # Tivelio : iOS et tvOS non plus ne passent pas d'eux-mêmes au sous-projet (sinon PCRE2 sort compilé pour macOS).
++  if(CMAKE_SYSTEM_NAME MATCHES "iOS|tvOS")
++    LIST(APPEND PCRE2_CONFIGURE_OPTIONS
++      -DCMAKE_SYSTEM_NAME=${CMAKE_SYSTEM_NAME}
++      -DCMAKE_OSX_SYSROOT=${CMAKE_OSX_SYSROOT}
++      -DCMAKE_OSX_ARCHITECTURES=${CMAKE_OSX_ARCHITECTURES}
++      -DCMAKE_OSX_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET}
++      -DCMAKE_MACOSX_BUNDLE=OFF
++      -DPCRE2_BUILD_PCRE2GREP=OFF -DPCRE2_BUILD_TESTS=OFF
++    )
++  endif()
+ 
+ 
+   # set include dirs and libraries for PCRE2

@@ -1,0 +1,31 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e2d7d53..64f2bfb 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -73,7 +73,7 @@ IF(NOT CMAKE_SYSTEM_NAME)
+       "Target operating system is not specified. "
+       "cpuinfo will compile, but cpuinfo_initialize() will always fail.")
+   SET(CPUINFO_SUPPORTED_PLATFORM FALSE)
+-ELSEIF(NOT CMAKE_SYSTEM_NAME MATCHES "^(Windows|CYGWIN|MSYS|Darwin|Linux|Android)$")
++ELSEIF(NOT CMAKE_SYSTEM_NAME MATCHES "^(Windows|CYGWIN|MSYS|Darwin|iOS|tvOS|Linux|Android)$")
+   IF(${CMAKE_VERSION} VERSION_GREATER_EQUAL "3.14" AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+     MESSAGE(WARNING
+       "Target operating system \"${CMAKE_SYSTEM_NAME}\" is not supported in cpuinfo. "
+@@ -160,7 +160,7 @@ IF(CPUINFO_SUPPORTED_PLATFORM)
+       ELSEIF(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
+         LIST(APPEND CPUINFO_SRCS src/arm/linux/aarch64-isa.c)
+       ENDIF()
+-    ELSEIF(IOS OR (CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND CPUINFO_TARGET_PROCESSOR STREQUAL "arm64"))
++    ELSEIF(IOS OR CMAKE_SYSTEM_NAME MATCHES "^(iOS|tvOS)$" OR (CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND CPUINFO_TARGET_PROCESSOR STREQUAL "arm64"))
+       LIST(APPEND CPUINFO_SRCS src/arm/mach/init.c)
+     ENDIF()
+     IF(CMAKE_SYSTEM_NAME STREQUAL "Android")
+@@ -180,7 +180,7 @@ IF(CPUINFO_SUPPORTED_PLATFORM)
+       src/linux/multiline.c
+       src/linux/cpulist.c
+       src/linux/processors.c)
+-  ELSEIF(CMAKE_SYSTEM_NAME STREQUAL "Darwin" OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
++  ELSEIF(CMAKE_SYSTEM_NAME MATCHES "^(Darwin|iOS|tvOS)$")
+     LIST(APPEND CPUINFO_SRCS src/mach/topology.c)
+   ENDIF()
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/translator/translation_model.cpp b/src/translator/translation_model.cpp
+index 6f8dd4d..6ea4959 100644
+--- a/src/translator/translation_model.cpp
++++ b/src/translator/translation_model.cpp
+@@ -84,6 +84,8 @@ void TranslationModel::loadBackend(size_t idx) {
+     });
+ 
+     scorerEnsemble = createScorers(options_, container);
++    // Une seule réplique : les poids sont extraits, le fichier du modèle (31 Mo) n'a plus d'usage.
++    if (backend_.size() == 1) std::vector<AlignedMemory>().swap(memory_.models);
+   } else {
+     // load npz format models, or a mixture of binary/npz formats
+     scorerEnsemble = createScorers(options_);
